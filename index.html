@@ -1,0 +1,382 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RISE SHOP | Resgate Grátis</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #061006;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 15px;
+}
+
+.container {
+    width: 100%;
+    max-width: 480px;
+    background: linear-gradient(160deg, #102b10, #091509);
+    border: 1px solid #28d900;
+    border-radius: 18px;
+    padding: 28px 22px;
+    box-shadow: 0 0 35px #16c90025;
+    text-align: center;
+}
+
+.logo {
+    font-size: 35px;
+    font-weight: 1000;
+    color: white;
+    letter-spacing: 2px;
+    text-shadow: 0 0 15px #20ff00;
+}
+
+.logo span {
+    color: #39ff14;
+}
+
+.subtitle {
+    color: #a7c5a1;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.line {
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #39ff14, transparent);
+    margin: 22px 0;
+}
+
+h2 {
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.description {
+    font-size: 13px;
+    color: #b8c8b5;
+    line-height: 1.5;
+    margin-bottom: 22px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 9px;
+    color: #c9d9c5;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 9px;
+    background: #263626;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+.progress {
+    height: 100%;
+    width: 0%;
+    background: #39ff14;
+    border-radius: 20px;
+    transition: width .4s;
+    box-shadow: 0 0 12px #39ff14;
+}
+
+.task {
+    background: #142414;
+    border: 1px solid #294529;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.task-icon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #203c20;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 21px;
+}
+
+.task-content {
+    flex: 1;
+}
+
+.task-content h3 {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.task-content p {
+    font-size: 11px;
+    color: #a4b6a0;
+    line-height: 1.4;
+}
+
+.task button {
+    background: #39e914;
+    color: #071007;
+    border: none;
+    border-radius: 7px;
+    padding: 10px 12px;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    min-width: 75px;
+}
+
+.task button:disabled {
+    background: #244b20;
+    color: #9bff8c;
+    cursor: default;
+}
+
+.status {
+    font-size: 11px;
+    color: #9cae99;
+    margin-top: 7px;
+}
+
+.reward {
+    display: none;
+    background: linear-gradient(145deg, #153b13, #0b200b);
+    border: 1px solid #39ff14;
+    border-radius: 13px;
+    padding: 22px 15px;
+    margin-top: 22px;
+    animation: aparecer .5s ease;
+}
+
+.reward h2 {
+    color: #48ff25;
+    margin-bottom: 10px;
+}
+
+.reward p {
+    color: #b9cdb5;
+    font-size: 13px;
+    margin-bottom: 17px;
+}
+
+.password {
+    background: #061006;
+    border: 1px dashed #39ff14;
+    padding: 16px 8px;
+    border-radius: 9px;
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: white;
+    margin-bottom: 13px;
+    overflow-wrap: anywhere;
+}
+
+.copy {
+    width: 100%;
+    padding: 13px;
+    background: #39ff14;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.footer {
+    font-size: 10px;
+    color: #71836e;
+    margin-top: 24px;
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">♛ RISE <span>SHOP</span></div>
+    <div class="subtitle">SUA LOJA DE CONFIANÇA</div>
+
+    <div class="line"></div>
+
+    <h2>🎁 RESGATE SUA SENHA GRÁTIS!</h2>
+
+    <p class="description">
+        Complete as 3 tarefas abaixo para desbloquear
+        gratuitamente a senha da Data Modificada!
+    </p>
+
+    <div class="progress-info">
+        <span>PROGRESSO</span>
+        <strong id="counter">0/3 concluídas</strong>
+    </div>
+
+    <div class="progress-bar">
+        <div class="progress" id="progress"></div>
+    </div>
+
+    <!-- TAREFA 1 -->
+    <div class="task">
+        <div class="task-icon">🎥</div>
+        <div class="task-content">
+            <h3>Siga na Kick</h3>
+            <p>Siga essa conta para concluir essa etapa.</p>
+            <div class="status" id="status0">Pendente</div>
+        </div>
+        <button id="btn0" onclick="completeTask(0)">
+            ACESSAR
+        </button>
+    </div>
+
+    <!-- TAREFA 2 -->
+    <div class="task">
+        <div class="task-icon">📸</div>
+        <div class="task-content">
+            <h3>Siga no Instagram</h3>
+            <p>Siga essa conta para concluir essa etapa.</p>
+            <div class="status" id="status1">Pendente</div>
+        </div>
+        <button id="btn1" onclick="completeTask(1)">
+            ACESSAR
+        </button>
+    </div>
+
+    <!-- TAREFA 3 -->
+    <div class="task">
+        <div class="task-icon">🎮</div>
+        <div class="task-content">
+            <h3>Siga na Twitch</h3>
+            <p>Siga essa conta para concluir essa etapa.</p>
+            <div class="status" id="status2">Pendente</div>
+        </div>
+        <button id="btn2" onclick="completeTask(2)">
+            ACESSAR
+        </button>
+    </div>
+
+    <!-- RECOMPENSA -->
+    <div class="reward" id="reward">
+        <h2>🎉 PARABÉNS!</h2>
+        <p>Você completou todas as tarefas! Sua senha está liberada:</p>
+
+        <div class="password" id="password">
+            BOSS-STORE-100
+        </div>
+
+        <button class="copy" onclick="copyPassword()">
+            📋 COPIAR SENHA
+        </button>
+
+        <p id="copyStatus" style="margin-top:12px;margin-bottom:0;"></p>
+    </div>
+
+    <div class="footer">
+        © 2026 RISE SHOP • TODOS OS DIREITOS RESERVADOS
+    </div>
+
+</div>
+
+<script>
+
+const links = [
+    "https://kick.com/lucaio-oliveira",
+    "https://www.instagram.com/lucaio_oliveira",
+    "https://www.twitch.tv/lucaio_oliveira"
+];
+
+const completed = [false, false, false];
+const running = [false, false, false];
+
+function completeTask(index) {
+
+    if (completed[index] || running[index]) return;
+
+    window.open(links[index], "_blank");
+
+    running[index] = true;
+
+    const button = document.getElementById("btn" + index);
+    const status = document.getElementById("status" + index);
+
+    button.disabled = true;
+    button.innerText = "Confirmando...";
+    status.innerText = "Confirmando...";
+
+    setTimeout(() => {
+
+        completed[index] = true;
+        running[index] = false;
+
+        button.innerText = "✓ FEITO";
+        status.innerText = "✓ Tarefa concluída";
+        status.style.color = "#39ff14";
+
+        updateProgress();
+
+    }, 5000);
+}
+
+function updateProgress() {
+
+    const total = completed.filter(Boolean).length;
+
+    document.getElementById("counter").innerText =
+        total + "/3 concluídas";
+
+    document.getElementById("progress").style.width =
+        (total / 3 * 100) + "%";
+
+    if (total === 3) {
+        document.getElementById("reward").style.display = "block";
+    }
+}
+
+function copyPassword() {
+
+    const password = "BOSS-STORE-100";
+
+    navigator.clipboard.writeText(password).then(() => {
+
+        document.getElementById("copyStatus").innerText =
+            "✓ Senha copiada com sucesso!";
+
+    }).catch(() => {
+
+        document.getElementById("copyStatus").innerText =
+            "Não foi possível copiar automaticamente.";
+
+    });
+}
+
+</script>
+
+</body>
+</html>
